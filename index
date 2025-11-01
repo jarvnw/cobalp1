@@ -1,0 +1,195 @@
+<!--
+  Landing Page Responsif dengan Pop-up Notifikasi Social Proof.
+  Notifikasi akan muncul di sudut kanan bawah dan berputar otomatis (cycle).
+  Menggunakan Tailwind CSS untuk styling.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Penawaran Spesial</title>
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Tailwind untuk menggunakan font Inter dan warna kustom -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'primary-blue': '#1e40af', // Biru gelap
+              'secondary-red': '#dc2626', // Merah terang
+              'bg-light': '#f3f4f6', // Abu-abu muda
+              'accent-green': '#10b981', // Hijau untuk notifikasi
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+        /* Gaya kustom untuk notifikasi social proof */
+        #socialProofNotification {\
+        
+            /* Start state: Hidden below the screen and transparent */
+            transform: translateY(100%);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        /* Active state: Visible on screen */
+        #socialProofNotification.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-bg-light font-sans antialiased">
+
+    <!-- Header / Navbar Sederhana -->
+    <header class="bg-primary-blue shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white tracking-wider">
+                PRODUK KAMI
+            </a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="text-white hover:text-secondary-red transition duration-200">Fitur</a>
+                <a href="#" class="text-white hover:text-secondary-red transition duration-200">Testimoni</a>
+                <a href="#" class="text-white hover:text-secondary-red transition duration-200">Harga</a>
+            </nav>
+            <button class="md:hidden text-white focus:outline-none">
+                <!-- Ikon Menu Sederhana -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Bagian Hero Utama -->
+    <main class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="inline-block bg-secondary-red text-white text-sm font-semibold px-4 py-1 rounded-full mb-4">
+                    BARU DILUNCURKAN!
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Solusi Cerdas untuk Bisnis Anda
+                </h1>
+                <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    Tingkatkan efisiensi kerja, hemat waktu, dan raih potensi keuntungan maksimal dengan platform kami yang revolusioner.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#" class="bg-primary-blue text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        Mulai Uji Coba Gratis
+                    </a>
+                    <a href="#" class="bg-white text-primary-blue border border-primary-blue font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                        Lihat Demo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bagian Ilustrasi/Fitur Utama -->
+            <div class="mt-16 bg-white p-6 md:p-12 rounded-2xl shadow-2xl">
+                <!-- Placeholder Ilustrasi/Gambar -->
+                <div class="h-64 md:h-96 bg-gray-200 rounded-xl flex items-center justify-center text-gray-500 text-xl">
+                    [Gambar Ilustrasi Solusi Cerdas]
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Produk Kami. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!--
+      SOCIAL PROOF POP-UP NOTIFICATION (Fixed bottom-right)
+    -->
+    <div id="socialProofNotification" class="fixed bottom-4 right-4 z-50 p-4 bg-white rounded-xl shadow-xl border-l-4 border-accent-green max-w-xs cursor-pointer hover:shadow-2xl" onclick="this.classList.remove('active')">
+        <div class="flex items-center space-x-3">
+            <!-- Ikon Pembelian/Aktivitas -->
+            <div class="flex-shrink-0 text-accent-green">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v1h2V3a1 1 0 00-1-1zm6 8a6 6 0 11-12 0 6 6 0 0112 0zm-1.745-3.093l-3.5 3.5a1 1 0 000 1.414l3.5 3.5a1 1 0 001.414-1.414L13.414 10l.745-.745a1 1 0 00-1.414-1.414z" clip-rule="evenodd"></path></svg>
+            </div>
+            <!-- Konten Pesan -->
+            <div>
+                <p id="proofText" class="text-sm font-semibold text-gray-900 leading-snug">
+                    <!-- Teks akan diisi oleh JavaScript -->
+                </p>
+                <p id="proofTime" class="text-xs text-gray-500 mt-0.5">
+                    <!-- Waktu akan diisi oleh JavaScript -->
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const notification = document.getElementById('socialProofNotification');
+        const proofText = document.getElementById('proofText');
+        const proofTime = document.getElementById('proofTime');
+        let messageIndex = 0;
+
+        // Daftar mock pesan social proof (bisa diperluas)
+        const proofMessages = [
+            { location: "Jakarta", action: "baru saja memesan", item: "Paket Dasar" },
+            { location: "Surabaya", action: "baru saja mengaktifkan", item: "Uji Coba Gratis" },
+            { location: "Bandung", action: "telah mengklaim", item: "Diskon Eksklusif 10%" },
+            { location: "Medan", action: "baru saja membeli", item: "Paket Premium Pro" },
+            { location: "Semarang", action: "telah mendaftar untuk", item: "Webinar Bulan Ini" }
+        ];
+
+        /**
+         * Menampilkan notifikasi social proof saat ini.
+         */
+        function showNotification() {
+            const currentMessage = proofMessages[messageIndex];
+            
+            // Perbarui teks
+            proofText.innerHTML = `<span class="font-bold">${currentMessage.location}</span> ${currentMessage.action} <a href="#" class="text-accent-green font-bold hover:underline">${currentMessage.item}</a>.`;
+            
+            // Perbarui waktu (simulasi waktu yang berlalu)
+            const minutesAgo = Math.floor(Math.random() * 5) + 1; // 1 hingga 5 menit yang lalu
+            proofTime.textContent = `${minutesAgo} menit yang lalu`;
+            
+            // Tampilkan notifikasi dengan animasi
+            notification.classList.add('active');
+
+            // Set timer untuk menyembunyikan notifikasi setelah 5 detik
+            setTimeout(hideNotification, 5000);
+            
+            // Persiapkan indeks pesan berikutnya
+            messageIndex = (messageIndex + 1) % proofMessages.length;
+        }
+
+        /**
+         * Menyembunyikan notifikasi social proof.
+         */
+        function hideNotification() {
+            // Sembunyikan notifikasi dengan animasi
+            notification.classList.remove('active');
+        }
+
+        /**
+         * Mengatur siklus notifikasi.
+         */
+        function cycleNotifications() {
+            // Tampilkan notifikasi pertama
+            showNotification();
+
+            // Atur interval untuk menampilkan notifikasi baru setiap 10 detik
+            // (Durasi total: 5s tampil + 5s tersembunyi)
+            setInterval(showNotification, 10000); 
+        }
+
+        // Memastikan semua elemen dimuat sebelum menjalankan logika
+        window.onload = function() {
+            // Mulai siklus notifikasi setelah 2 detik
+            setTimeout(cycleNotifications, 2000);
+        };
+    </script>
+</body>
+</html>
